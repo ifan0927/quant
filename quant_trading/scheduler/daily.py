@@ -50,9 +50,10 @@ def _fetch_quality_universe_prices():
 
 
 def _fetch_annual_financial_data():
-    """拉全部股票的財報資料（年度更新，4/1 執行）"""
-    print("[Daily] 4/1 年度更新：拉財報資料...")
+    """拉全部股票的財報資料與股價（年度更新，4/1 執行）"""
+    print("[Daily] 4/1 年度更新：拉全部股票股價 + 財報資料...")
     fetcher = Fetcher()
+    fetcher.fetch("taiwan_stock_daily")               # 全部 1,156 支股價（~2小時）
     fetcher.fetch("taiwan_stock_financial_statement")
     fetcher.fetch("taiwan_stock_balance_sheet")
 

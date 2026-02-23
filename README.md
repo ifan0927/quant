@@ -2,8 +2,6 @@
 
 A quantitative stock selection and portfolio tracking system for Taiwan equities, based on Joel Greenblatt's Magic Formula combined with a momentum overlay strategy.
 
-> **Portfolio note:** This system is a satellite strategy on top of a core 0050 + US ETF position. Monthly investment of ~5,000–10,000 NTD.
-
 ---
 
 ## Architecture

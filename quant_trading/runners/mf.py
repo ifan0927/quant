@@ -41,8 +41,12 @@ def run_mf_ranking(
         print("[MF Runner] 排名資料為空，請先確認資料庫有財報資料")
         return []
 
-    # 取最新一期的排名（最大日期）
-    latest_date = rank_df["date"].max()
+    # 選「有足夠覆蓋率的最近日期」（避免 Q4 年報還沒全部公告時誤選只有少數早報的日期）
+    # 門檻 200 支：確保是全市場的排名，而非僅幾家早報公司
+    date_counts = rank_df.groupby("date")["stock_id"].count()
+    sufficient = date_counts[date_counts >= 200]
+    latest_date = sufficient.index.max() if len(sufficient) > 0 else rank_df["date"].max()
+
     latest_rank = rank_df[rank_df["date"] == latest_date].nsmallest(top_n, "magic_rank")
 
     stocks = [

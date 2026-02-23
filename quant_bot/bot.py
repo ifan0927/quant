@@ -299,10 +299,15 @@ async def check_new_signals():
         if db.get_bot_state(state_key) == latest_date:
             continue
 
+        # Discord embed 上限 25 個 fields，超過改用純文字列表
+        lines = [f"#{r['rank']:>3}  {r['stock_id']}  {r['stock_name'] or ''}" for r in rows]
         embed = discord.Embed(title=title, description=f"訊號日期：{latest_date}", color=color)
-        for r in rows:
-            name = r["stock_name"] or ""
-            embed.add_field(name=f"#{r['rank']}  {r['stock_id']} {name}", value="\u200b", inline=False)
+        if len(rows) <= 25:
+            for r in rows:
+                embed.add_field(name=f"#{r['rank']}  {r['stock_id']}  {r['stock_name'] or ''}", value="\u200b", inline=False)
+        else:
+            # 超過 25 支（如 mf_rank top50）改用 code block
+            embed.description += "\n```\n" + "\n".join(lines) + "\n```"
 
         await target.send(embed=embed)
         db.set_bot_state(state_key, latest_date)
